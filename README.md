@@ -161,3 +161,173 @@ To convert the same APK again: LM-Launcher.exe.
  Status: beta. Tested so far on Windows with Intel UHD 600 and a PS4 gamepad.
  Bugs may appear: report them and they will be fixed.
 ==============================================================================
+
+
+-----------------------------IN SPANISH---------------------------------------
+
+==============================================================================
+ LOST MINER PC PORT  -  Compilacion parche beta V0.0.7
+ Guia completa (Espanol)
+==============================================================================
+
+AVISO: proyecto NO oficial, hecho solo para uso personal. No se distribuye el
+juego: cada persona tiene que usar su propio APK / XAPK de Lost Miner. Lost
+Miner es de Caffetteria Dev. Si te gusta el juego, apoya al creador original
+comprandolo en Google Play.
+
+------------------------------------------------------------------------------
+ 1. PARA QUE SIRVE
+------------------------------------------------------------------------------
+Es una forma de jugar Lost Miner (Android, estilo Minecraft 2D/2.5D) en la PC,
+con teclado, mouse o mando, sin emulador de Android. El APK se convierte UNA
+SOLA VEZ y despues se juega directo con LM.exe.
+
+Incluye:
+  - Soporte de mando (Xbox, PlayStation, Switch): menus, mundo, puntero con la
+    palanca derecha, crafteo con el boton superior.
+  - Sin Google Play Games, sin publicidad, sin anuncios obligatorios, todo
+    desbloqueado (premium incluido). Ruleta y "lucky" disponibles.
+  - Pantalla completa, ventana, resolucion, FPS maximo, filtro de imagen.
+  - Cuatro idiomas: ingles, espanol, portugues y ruso.
+  - Carpeta "mods" y programa de actualizacion para versiones nuevas del APK.
+
+------------------------------------------------------------------------------
+ 2. REQUISITOS (valores ESTIMADOS, no medidos en todos los equipos)
+------------------------------------------------------------------------------
+Minimos recomendados:
+  - Windows 10 (64 bits) o Windows 11.
+  - Procesador de 2 nucleos (probado en un Intel Celeron N4020).
+  - 4 GB de RAM (el juego pide hasta 1 GB; con 8 GB va comodo).
+  - Grafica con OpenGL 2.1 o superior (probado en Intel UHD 600, integrada).
+  - Unos 600 MB libres en disco (programa + juego convertido).
+  - Un archivo APK o XAPK de Lost Miner (se probo con la version 1.5.5; la
+    1.6.4 puede necesitar ajustes).
+No hace falta tener Java instalado: viene incluido dentro de la carpeta.
+Internet: solo para descargar el APK. El juego no lo necesita.
+
+------------------------------------------------------------------------------
+ 3. IDIOMAS DISPONIBLES
+------------------------------------------------------------------------------
+  Ingles, Espanol, Portugues y Ruso (los que trae el juego original).
+Se elige en LM-Config.exe > pestana Juego > "Idioma del juego":
+  - Automatico: usa el idioma de tu PC (si no es es/pt/ru, usa ingles).
+  - Ingles / Espanol / Portugues / Ruso: lo fuerza.
+  - El que guarde el juego: respeta lo que cambies dentro del juego.
+El cambio se aplica la proxima vez que abras el juego.
+Esta guia tambien esta en ingles: README_EN.txt
+
+------------------------------------------------------------------------------
+ 4. CONTENIDO DE LA CARPETA
+------------------------------------------------------------------------------
+  Lost-miner\
+    LM.exe            El juego.
+    LM-Launcher.exe   Convierte el APK/XAPK (la primera vez).
+    game-updates.exe  Carga una version NUEVA del APK/XAPK sin perder nada.
+    LM-Config.exe     Controles, pantalla, graficos, FPS, idioma, mods.
+    game-archives\    El juego ya convertido y tus partidas (carpeta "saves").
+    mods\             Modificaciones (ver seccion 8).
+  (Las carpetas "app" y "runtime" van ocultas: son internas, no las borres.)
+
+------------------------------------------------------------------------------
+ 5. PRIMEROS PASOS (tutorial rapido)
+------------------------------------------------------------------------------
+ 1) Descomprime la carpeta "Lost-miner" donde quieras (mejor en una ruta
+    corta, por ejemplo C:\Juegos\Lost-miner). No la dejes dentro del zip.
+ 2) Abri LM.exe. Si todavia no hay juego convertido, se abre solo
+    LM-Launcher.exe.
+ 3) Arrastra tu archivo .apk o .xapk a la ventana, o haz clic para elegirlo.
+ 4) Espera la pantalla de carga: "Decompilando APK", "Comenzando compilacion",
+    "Iniciando el juego". Esto se hace UNA sola vez.
+ 5) Desde ahi, abri LM.exe y a jugar. Ya no necesitas el APK.
+
+------------------------------------------------------------------------------
+ 6. CONTROLES POR DEFECTO (se cambian en LM-Config.exe)
+------------------------------------------------------------------------------
+TECLADO
+  Mover ................ A D / flechas izq-der
+  Subir / bajar ........ W S / flechas arriba-abajo
+  Accion / minar (A) ... Shift izquierdo (o Ctrl izquierdo)
+  Saltar (B) ........... Barra espaciadora
+  Inventario/crafteo ... E
+  Atras / pausa ........ ESC
+  Pantalla completa .... F11
+  Ocultar botones tactiles ... F9
+  Menu de controles (en el juego) ... F1 o F10
+  En los menus: Enter = A; WASD/flechas mueven la seleccion.
+
+MANDO (Xbox / PlayStation / Switch)
+  Cruceta o palanca izquierda ... mover / elegir botones del menu
+  A / X / B (boton de abajo) .... aceptar / accion
+  B / O (boton derecho) ......... saltar / volver
+  Y / Triangulo / X de Switch ... abrir inventario y crafteo (boton de arriba)
+  START ......................... pausa
+  SELECT ........................ seleccionar botones a mano dentro del mundo
+  Palanca derecha ............... mover el puntero
+  R2 o clic de la palanca ....... clic (poner bloques, tocar botones)
+  A tambien hace clic si el puntero esta visible.
+  SELECT + START juntos ......... abrir el menu de controles
+
+------------------------------------------------------------------------------
+ 7. LM-CONFIG.EXE (configuracion sin abrir el juego)
+------------------------------------------------------------------------------
+  Pantalla  : tamano de ventana, pantalla completa, modo (ajustar / entero /
+              estirar), filtro (suave / pixelado), resolucion interna,
+              VSync, FPS maximos.
+  Sonido    : activar y volumen.
+  Teclado   : clic en un boton y presiona la tecla nueva.
+  Joystick  : botones, zona muerta, palanca como cruceta, velocidad del
+              puntero, iconos (Xbox / PlayStation / Switch), estilo del
+              puntero con vista previa.
+  Juego     : idioma, monedas por video (ruleta 10, lucky 1 por defecto),
+              premium, ajustes extra.
+  Mods      : ocultar controles tactiles, etc.
+Botones: Guardar / Guardar y jugar / Cerrar / Restaurar controles.
+Los ajustes se guardan en una carpeta oculta "config" (ajustes.txt y
+controles.txt); se pueden editar con el Bloc de notas.
+
+------------------------------------------------------------------------------
+ 8. MODS Y PUNTEROS PROPIOS
+------------------------------------------------------------------------------
+  - mods\ : carpeta para agregar contenido nuevo (en desarrollo).
+  - Punteros: pon un .png en la carpeta de punteros (app\core\punteros) y
+    elegilo en LM-Config > Joystick > Estilo del puntero.
+
+------------------------------------------------------------------------------
+ 9. ACTUALIZAR EL JUEGO A UNA VERSION NUEVA
+------------------------------------------------------------------------------
+ 1) Descarga el APK o XAPK nuevo (por ejemplo de APKPure).
+ 2) Abri game-updates.exe y elegi el archivo.
+ 3) Se conservan tus partidas, ajustes y mods. La version vieja queda en
+    "game-archives-anterior" (borrala cuando confirmes que anda).
+ 4) Los arreglos de este port estan hechos sobre la version 1.5.5; con
+    versiones nuevas puede haber fallas. Si pasa, avisa con registro.log.
+Para volver a convertir el mismo APK: LM-Launcher.exe.
+
+------------------------------------------------------------------------------
+ 10. PROBLEMAS FRECUENTES
+------------------------------------------------------------------------------
+  - Aviso de Windows Defender / SmartScreen: el programa es nuevo y no esta
+    firmado. Toca "Mas informacion" > "Ejecutar de todas formas", o agrega la
+    carpeta Lost-miner a las exclusiones de Seguridad de Windows.
+  - El mando no responde: probalo en modo Xbox/XInput. En registro.log busca
+    la linea que empieza con [joystick].
+  - No se ve el puntero: LM-Config > Joystick > cambia el estilo de puntero.
+  - El juego queda en segundo plano al cerrar: se fuerza el cierre a los 10 s.
+  - Algo falla: manda los archivos registro.log (juego), registro-config.log,
+    registro-launcher.log o registro-updates.log, segun el programa.
+  - Las partidas estan en game-archives\saves: hace copia de esa carpeta.
+
+------------------------------------------------------------------------------
+ 11. PARA QUIEN ARMA LOS .EXE (una sola vez)
+------------------------------------------------------------------------------
+  Opcion A (GitHub, sin instalar nada): subi el proyecto a un repositorio
+  privado, pestana Actions > "Armar Lost-miner (Windows)" > Run workflow, y
+  descarga el zip desde Artifacts.
+  Opcion B (tu PC): instala Java 21 JDK (Temurin) con "Add to PATH" y abri
+  empaquetar.bat. La carpeta queda en build\dist\Lost-miner.
+  Quien juega solo recibe la carpeta Lost-miner; nunca ejecuta un .bat.
+
+==============================================================================
+ Estado: version beta. Probado hasta ahora en Windows con Intel UHD 600 y un
+ mando PS4. Pueden aparecer errores: avisa y se corrigen.
+==============================================================================
