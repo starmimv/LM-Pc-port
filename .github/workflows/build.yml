@@ -1,0 +1,16 @@
+name: Armar Lost-miner (Windows)
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Armar los .exe
+        shell: cmd
+        run: empaquetar.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lost-miner-parche-beta-V0.0.7
+          path: build/dist/Lost-miner

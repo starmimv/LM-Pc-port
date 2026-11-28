@@ -1,0 +1,116 @@
+LOST MINER EN PC (uso personal) - el APK es la "ROM"
+=====================================================
+1) Copia tu APK dentro de la carpeta  roms\   (ej: roms\lostminer.apk)
+2) Doble clic en run.bat  (necesita Java 17+ instalado; la 1ra vez baja Gradle y LWJGL)
+3) La 1ra vez IMPORTA el APK a games\<nombre>\ (assets, recursos, dex->jar). Las siguientes arrancan directo.
+   - Si cambias/actualizas el APK, borra la carpeta games\<nombre> para reimportar.
+   - Con varios APK en roms\ te pregunta cual abrir (o: gradlew run --args="--rom nombre").
+   - Tus partidas quedan en data\<nombre>\
+No se incluye ningun archivo del juego: todo sale de tu APK.
+
+TECLAS DENTRO DEL JUEGO
+  F11  pantalla completa      F2  tecla MENU del juego (antes era F1)           F1 (o F10)  configurar controles (teclado y joystick)
+  F9   ocultar/mostrar los botones tactiles de la pantalla
+  Mouse = tactil. Teclado por defecto: A/D/W/S o flechas, Shift/Ctrl = boton A, Espacio = boton B, ESC = atras.
+  Joystick: cruceta o palanca izquierda, A/B = botones A/B, START = atras.
+
+PANTALLA ADAPTABLE
+  La ventana se puede agrandar/achicar y pasar a pantalla completa: el juego se escala manteniendo la proporcion.
+  config\ajustes.txt (se crea solo): tamano de ventana, modo (ajustar / entero / estirar), filtro (suave / nitido),
+  resolucion interna (por ejemplo 960x540 para ir mas liviano en PCs lentas), vsync, volumen.
+
+CONTROLES CONFIGURABLES
+  F1 (o F10) abre la pantalla de configuracion: elegis la tecla (hasta 2 por accion) o el boton del joystick para cada accion.
+  Se guarda en config\controles.txt (tambien se puede editar a mano).
+
+MODS  (carpeta mods\)
+  Cada subcarpeta es un mod con un mod.properties (activo=true/false). Viene de ejemplo mods\ocultar_controles
+  (poner activo=true para que no se dibujen los botones tactiles). Un mod tambien puede tener una carpeta assets\
+  con archivos que reemplazan a los del juego. Mas detalles en mods\LEEME.txt.
+
+SONIDO
+  Efectos y musica salen por la placa de sonido (mezclador propio, 44100 Hz). Volumen en config\ajustes.txt.
+  Para ver diagnostico de audio en consola: agrega -Dlm.audiodebug=true a los jvmArgs de build.gradle.
+
+Si hay un error, pega la consola completa (y exceptions.log si existe).
+
+
+JOYSTICK SIN MOUSE (parche 16)
+  - Palanca derecha = cursor en pantalla (aparece al moverla; si tocas el mouse se esconde).
+  - Boton CLICK (por defecto RT o R3) = toca la pantalla donde esta el cursor. Mantenerlo apretado = arrastrar.
+  - F1 > pestana Joystick: cada accion tiene 2 botones ("+ Boton 2"). START se muestra como "+" y SELECT como "-".
+  - F1 > pestana Ajustes: zona muerta, palanca izquierda como cruceta, cursor SI/NO, velocidad del cursor, ocultar controles tactiles.
+  - LB/RB cambian de pestana dentro del menu.
+
+LOSTMINER.EXE
+  Ejecuta empaquetar.bat (necesita un JDK 17+ instalado) y queda build\dist\LostMiner\LostMiner.exe.
+  Copia la carpeta LostMiner ENTERA. Sin consola: los mensajes quedan en registro.log.
+  La primera vez importa el APK de roms\ (muestra una ventanita; tarda). Si copias tambien la carpeta games\, arranca directo.
+  Windows puede avisar "protegio su PC" porque el exe no esta firmado: Mas informacion > Ejecutar de todas formas.
+
+
+PARCHE 17 - MENUS CON JOYSTICK, SIN PREMIUM
+  - Menus del juego: cruceta / palanca izquierda / WASD mueven un recuadro amarillo entre los botones; A (boton de abajo:
+    A en Xbox, X en PlayStation, B en Switch) lo aprieta; B vuelve atras. En la pantalla de titulo, A toca "Toca para continuar".
+    El icono del boton aparece en la esquina del recuadro segun el tipo de joystick (joystick.iconos=auto|xbox|ps|switch en config\ajustes.txt).
+  - En juego: START = pausa (y activa el recuadro para elegir botones del menu de pausa). Y / triangulo / X de Switch
+    (el boton de arriba) o la tecla E = activar/desactivar la seleccion de botones durante el juego (inventario, etc.).
+  - Puntero: palanca derecha mueve el cursor; RT/R2 (o clic de la palanca derecha) toca donde esta el cursor: sirve para poner/romper bloques.
+  - Recuadro "CONTROLES" abajo a la izquierda en los menus (tambien F1 / F10 / INSERT / Ctrl+K / SELECT+START / clic derecho del mouse).
+  - Premium desbloqueado (sin anuncios, skins y opciones). Los "videos" con recompensa (ruleta, lucky, monedas) se dan al instante;
+    monedas por video = 10 (cambiable con -Dlm.monedas=N). Si algo de la ruleta/lucky da otra cantidad, avisame y lo ajusto.
+  - Si los recuadros no coinciden con los botones: joystick.depurar_botones=true en config\ajustes.txt dibuja los botones detectados.
+
+CREDITOS: iconos de Xbox y PlayStation: "UI Elements" de Mikkel Julian "Arks" Petersen (@ScissorMarks, arks.itch.io). Iconos de Switch: hoja que paso un amigo.
+
+
+=== NUEVA ESTRUCTURA (parche 18) ===
+  Lost-miner\
+    LM.exe          el juego. La PRIMERA vez pide el .apk (arrastrarlo a la ventana o clic para elegirlo), lo convierte
+                    a game-archives\ (etapas: Decompilando APK / Comenzando compilacion / Iniciando el juego) y despues
+                    ya no hace falta el APK.
+    LM-Config.exe   configuracion sin abrir el juego: pantalla, resolucion interna, limite de FPS, sonido, teclado,
+                    joystick (2 botones por accion, cursor, zona muerta, iconos), opciones del juego y mods.
+    game-archives\  el juego convertido y las partidas (game-archives\saves).
+    mods\           mods (ver mods\LEEME.txt).
+    config\         ajustes.txt y controles.txt.
+    core\, app\, runtime\   archivos internos del programa; no tocar.
+  Si venias con la version anterior (carpeta games\lm), se mueve sola a game-archives la primera vez (y tus partidas).
+  Para armar los .exe: empaquetar.bat (necesita JDK 17+). Con run.bat sigue andando como antes.
+  Nota: el juego sigue usando su codigo original convertido (dex2jar) sobre un reemplazo propio de Android; no es una
+  reescritura. Google Play, Firebase, anuncios y compras estan reemplazados por codigo propio.
+
+== parche20 ==
+- Quitado el cartel "unregistered version" (chequeo de integridad anulado en patches/shadow.jar).
+- Joystick: Y / triangulo / X de Switch abre el inventario y crafteo (toca el boton de los 3 puntos). SELECT/ATRAS sigue activando la seleccion manual de botones.
+- Puntero: la cruz de Lost Miner (glifos/puntero.png, se puede cambiar por otra imagen). En los menus aparece solo al conectar el joystick; la palanca derecha lo mueve y A o R2 hacen clic donde esta. Si tocas la cruceta, vuelve el resaltado de botones.
+- Teclado: Enter = A en los menus; la ventana pide el foco al terminar la pantalla de carga.
+
+== parche21 ==
+- Quitada la guia del titulo de la ventana y el recuadro CONTROLES de los menus (config: pantalla.mostrar_guias=true para volver a verlos). F1 / SELECT+START siguen abriendo el menu de controles.
+
+== parche22 ==
+- Idioma: el juego trae ingles, espanol, portugues y ruso. Opcion "Idioma del juego" en LM-Config.exe (pestana Juego) o idioma=auto|en|es|pt|ru|juego en config/ajustes.txt. auto = el idioma de tu PC.
+
+== Compilacion parche beta V0.0.2 ==
+Incluye todo lo de los parches 19 a 22 (carpeta Lost-miner, sin cartel de registro, puntero y Y con mando, sin guias en la ventana, selector de idioma). La version se anota en registro.log.
+
+== Compilacion parche beta V0.0.3 ==
+- Cartel "unregistered version": corregido (el nombre de paquete ahora coincide) y ademas se mantiene apagado cada cuadro.
+- Puntero: mas grande y visible apenas se detecta el mando.
+- Tres programas: LM.exe (el juego), LM-Launcher.exe (convierte el APK o XAPK a game-archives), game-updates.exe (carga una version nueva del APK/XAPK conservando partidas y mods; deja la version anterior en game-archives-anterior). LM-Config.exe sigue igual.
+- Si LM.exe se abre sin game-archives, abre solo LM-Launcher.exe.
+- Cierre: si el juego no termina solo a los 10 s de cerrar la ventana, se fuerza la salida (evita que quede en segundo plano); el hilo de UI ya no mantiene vivo el proceso.
+
+== Compilacion parche beta V0.0.4 ==
+- Arreglo del proceso que quedaba en segundo plano (ver arriba).
+
+== Compilacion parche beta V0.0.5 ==
+- Puntero: tamano parecido al del mouse (cruz o flecha: puntero.estilo en ajustes.txt o LM-Config > Joystick). Ya no se oculta cuando mueves el mouse si hay un mando conectado. registro.log anota [puntero] y avisa si el control no es reconocido.
+
+== Compilacion parche beta V0.0.6 ==
+- Puntero: puntero.siempre=true (por defecto) lo muestra siempre, aunque no se detecte el mando. Carpeta punteros/ con imagenes propias (.png): elegi una en LM-Config > Joystick > Estilo del puntero, o puntero.estilo=<nombre> en ajustes.txt.
+
+== Compilacion parche beta V0.0.7 ==
+- Corregido: el menu F1, el resaltado de botones, los iconos de botones y el puntero se dibujaban fuera de la ventana (en la pantalla virtual) y no se veian.
+- LM-Config > Joystick: vista previa de todos los punteros (cruz, flecha y los de la carpeta punteros).

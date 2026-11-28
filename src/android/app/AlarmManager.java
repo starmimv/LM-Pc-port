@@ -1,0 +1,16 @@
+package android.app;
+// STUB generado por gen_stubs.py (sustituto de Android para la JVM de escritorio)
+public class AlarmManager {
+    public AlarmManager() {}
+    public void cancel(android.app.PendingIntent p0) {  }
+    public void set(int p0, long p1, android.app.PendingIntent p2) {  }
+    public void setAlarmClock(android.app.AlarmManager.AlarmClockInfo p0, android.app.PendingIntent p1) {  }
+    public void setAndAllowWhileIdle(int p0, long p1, android.app.PendingIntent p2) {  }
+    public void setExact(int p0, long p1, android.app.PendingIntent p2) {  }
+    public void setExactAndAllowWhileIdle(int p0, long p1, android.app.PendingIntent p2) {  }
+    public void setInexactRepeating(int p0, long p1, long p2, android.app.PendingIntent p3) {  }
+    public static class AlarmClockInfo {
+        public AlarmClockInfo() {}
+        public AlarmClockInfo(long p0, android.app.PendingIntent p1) {}
+    }
+}

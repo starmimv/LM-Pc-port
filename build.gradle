@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories { mavenCentral() }
+
+def lwjglVersion = '3.3.4'
+def osName = System.getProperty('os.name').toLowerCase()
+def lwjglNatives = osName.contains('win') ? 'natives-windows' : osName.contains('mac') ? 'natives-macos' : 'natives-linux'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+sourceSets { main { java.srcDirs = ['src'] } }
+
+dependencies {
+    implementation files('tools/dex2jar/lib/asm-9.5.jar')   // para ocultar los controles tactiles (parche en memoria de MRenderer)
+    implementation 'org.json:json:20240303'   // org.json viene con Android; en PC hay que agregarlo
+    implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+    implementation 'org.lwjgl:lwjgl'
+    implementation 'org.lwjgl:lwjgl-glfw'
+    implementation 'org.lwjgl:lwjgl-opengl'
+    runtimeOnly "org.lwjgl:lwjgl::$lwjglNatives"
+    runtimeOnly "org.lwjgl:lwjgl-glfw::$lwjglNatives"
+    runtimeOnly "org.lwjgl:lwjgl-opengl::$lwjglNatives"
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-nowarn']
+}
+
+application {
+    mainClass = 'desktop.Main'
+    applicationDefaultJvmArgs = ['-Xmx1g']
+}
+
+// El juego se lee de roms/*.apk (se importa la 1ra vez a games/). Directorio de trabajo = carpeta del proyecto.
+run { workingDir = projectDir; standardInput = System.in; jvmArgs '-Xlog:exceptions=info:file=exceptions.log' }   // exceptions.log: ayuda a encontrar errores que el juego se traga

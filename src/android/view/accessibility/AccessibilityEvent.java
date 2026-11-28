@@ -1,0 +1,33 @@
+package android.view.accessibility;
+// STUB generado por gen_stubs.py (sustituto de Android para la JVM de escritorio)
+public class AccessibilityEvent {
+    public AccessibilityEvent() {}
+    public void appendRecord(android.view.accessibility.AccessibilityRecord p0) {  }
+    public int getAction() { return 0; }
+    public int getContentChangeTypes() { return 0; }
+    public java.lang.CharSequence getContentDescription() { return null; }
+    public int getEventType() { return 0; }
+    public int getMovementGranularity() { return 0; }
+    public android.view.accessibility.AccessibilityRecord getRecord(int p0) { return null; }
+    public int getRecordCount() { return 0; }
+    public java.util.List getText() { return null; }
+    public static android.view.accessibility.AccessibilityEvent obtain() { return null; }
+    public static android.view.accessibility.AccessibilityEvent obtain(int p0) { return null; }
+    public void setAction(int p0) {  }
+    public void setChecked(boolean p0) {  }
+    public void setClassName(java.lang.CharSequence p0) {  }
+    public void setContentChangeTypes(int p0) {  }
+    public void setContentDescription(java.lang.CharSequence p0) {  }
+    public void setEnabled(boolean p0) {  }
+    public void setEventType(int p0) {  }
+    public void setFromIndex(int p0) {  }
+    public void setItemCount(int p0) {  }
+    public void setMovementGranularity(int p0) {  }
+    public void setPackageName(java.lang.CharSequence p0) {  }
+    public void setPassword(boolean p0) {  }
+    public void setScrollX(int p0) {  }
+    public void setScrollY(int p0) {  }
+    public void setScrollable(boolean p0) {  }
+    public void setSource(android.view.View p0) {  }
+    public void setToIndex(int p0) {  }
+}
